@@ -75,6 +75,8 @@ def build_graph(force=False):
         nodes, by_title, edges = {}, {}, []
         if VAULT.exists():
             for path in sorted(VAULT.rglob("*.md")):
+                if path.name == "CLAUDE.md":
+                    continue  # instructions for Claude, not a note
                 try:
                     text = path.read_text(encoding="utf-8", errors="replace")
                 except OSError:
